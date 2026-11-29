@@ -1,0 +1,82 @@
+{
+  "_הסבר": "הגדרות הסוכן. אפשר לשנות כל מספר כאן בלי לגעת בקוד.",
+
+  "search_urls": [
+    "https://www.yad2.co.il/vehicles/private-cars?price=7000-40000",
+    "https://www.yad2.co.il/vehicles/cars?price=7000-40000"
+  ],
+
+  "_other_sources_הסבר": "אתרים נוספים. הסוכן מזהה בהם מודעות לפי טקסט (מחיר ₪ + שנתון), בלי להכיר את מבנה האתר. אם התחלה מדף הבית, הוא מחפש קישור למדור רכב יד 2. אפשר להוסיף אתר או לכבות אתר עם enabled=false.",
+  "other_sources": [
+    {"name": "הומלס", "url": "https://www.homeless.co.il/", "enabled": true,
+     "nav_words": ["רכב יד 2", "רכב יד שניה", "רכבים", "רכב"]},
+    {"name": "WinWin", "url": "https://www.winwin.co.il/", "enabled": true,
+     "nav_words": ["רכב יד 2", "רכב יד שניה", "רכבים", "רכב"]},
+    {"name": "iCar", "url": "https://www.icar.co.il/", "enabled": true,
+     "nav_words": ["רכב יד 2", "יד 2", "רכבים משומשים", "רכב משומש"]}
+  ],
+  "max_pages": 8,
+
+  "_discovery_הסבר": "חיפוש ברשת: בכל הרצה הסוכן מחפש כמה מהשאילתות (ברוטציה), פותח את התוצאות, וזוכר כל אתר שיש בו מודעות רכב כדי לסרוק אותו בכל הרצה הבאה.",
+  "discovery": {
+    "enabled": true,
+    "queries_per_run": 3,
+    "results_per_query": 10,
+    "max_discovered_sites_per_run": 15,
+    "search_queries": [
+      "למכירה טויוטה קורולה יד 2 אוטומט",
+      "למכירה מאזדה 3 יד 2 אוטומטית",
+      "למכירה הונדה סיוויק יד 2 אוטומט",
+      "למכירה סוזוקי בלנו יד 2 אוטומטית",
+      "למכירה סוזוקי ויטרה יד 2",
+      "למכירה טויוטה אוריס יד 2",
+      "למכירה הונדה ג'אז יד 2 אוטומט",
+      "למכירה מאזדה CX-5 יד 2",
+      "למכירה סוזוקי סוויפט יד 2 אוטומט",
+      "טויוטה יד 2 מפרטי עד 40000",
+      "מאזדה יד 2 מפרטי למכירה",
+      "רכב יד 2 למכירה מפרטי אוטומטי"
+    ],
+    "blocked_domains": [
+      "facebook.com", "instagram.com", "tiktok.com", "youtube.com", "wikipedia.org",
+      "x.com", "twitter.com", "linkedin.com", "google.com", "yad2.co.il",
+      "ynet.co.il", "maariv.co.il", "walla.co.il", "themarker.com", "calcalist.co.il", "globes.co.il"
+    ]
+  },
+
+  "price_min": 7000,
+  "price_max": 40000,
+  "price_ideal": 30000,
+
+  "year_min": 2012,
+  "km_max": 220000,
+  "hand_max": 4,
+
+  "automatic_only": true,
+  "private_seller_only": true,
+  "exclude_promoted_ads": true,
+  "exclude_ownership_keywords": ["ליסינג", "השכרה", "החכר", "משועבד", "שעבוד", "מעוקל", "עיקול", "ממומן", "מודעה ממומנת", "מקודם"],
+
+  "service_history_keywords": [
+    "טיפולים", "היסטוריית טיפול", "ספר טיפולים", "ספר רכב", "מוסך מורשה",
+    "טיפולים בזמן", "טיפולים במוסך", "טיפולים בסוכנות", "כל הטיפולים", "תיעוד טיפולים"
+  ],
+
+  "_brands_הסבר": "רק המותגים האלה. לכל מותג: השם בעברית ובאנגלית ושמות הדגמים (כי מודעות כותבות לפעמים רק 'קורולה').",
+  "brands": {
+    "טויוטה": ["טויוטה", "toyota", "קורולה", "corolla", "אוריס", "auris", "יאריס", "yaris", "פריוס", "prius", "אוונסיס", "avensis", "קאמרי", "camry", "rav4", "rav 4", "ראב 4", "c-hr", "chr"],
+    "הונדה": ["הונדה", "honda", "סיוויק", "civic", "ג'אז", "jazz", "אקורד", "accord", "cr-v", "crv", "hr-v", "hrv", "אינסייט", "insight"],
+    "מאזדה": ["מאזדה", "מזדה", "mazda", "cx-3", "cx-30", "cx-5", "cx3", "cx5", "cx30"],
+    "סוזוקי": ["סוזוקי", "suzuki", "סוויפט", "swift", "בלנו", "baleno", "ויטרה", "vitara", "sx4", "קרוסאובר", "crossover", "איגניס", "ignis", "ג'ימני", "jimny", "קיזאשי", "kizashi", "ספלאש", "splash", "אלטו", "alto", "סלריו", "celerio", "אס קרוס", "s-cross"]
+  },
+
+  "preferred_models": [
+    "קורולה", "corolla", "אוריס", "auris", "אוונסיס", "פריוס", "prius", "קאמרי", "rav4", "c-hr",
+    "סיוויק", "civic", "אקורד", "cr-v", "hr-v",
+    "מאזדה 3", "מאזדה3", "מזדה 3", "mazda 3", "mazda3", "מאזדה 6", "mazda 6", "cx-3", "cx-30", "cx-5",
+    "בלנו", "baleno", "ויטרה", "vitara", "sx4", "קרוסאובר", "קיזאשי", "אס קרוס", "s-cross"
+  ],
+
+  "fetch_item_details_top_n": 15,
+  "alert_top_n": 5
+}
