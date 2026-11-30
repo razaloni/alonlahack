@@ -26,16 +26,16 @@ def item(token, price, year, km, gear="אוטומטי", hand=2, model="קורו�
 PAGE = {
     "props": {"pageProps": {"dehydratedState": {"queries": [{"state": {"data": {
         "private": [
-            item("good1", 14500, 2014, 120000, description="כל הטיפולים במוסך מורשה"),
-            item("good2", 19000, 2012, 180000, model="i30"),
-            item("manual", 13000, 2013, 100000, gear="ידני"),
-            item("pricey", 45000, 2015, 90000),
-            item("kia", 25000, 2015, 90000, manufacturer={"text": "קיה"}, model={"text": "ספורטז'"}),
+            item("good1", 14500, 2018, 120000, description="כל הטיפולים במוסך מורשה"),
+            item("good2", 19000, 2016, 180000, model="i30"),
+            item("manual", 13000, 2017, 100000, gear="ידני"),
+            item("pricey", 45000, 2019, 90000),
+            item("kia", 25000, 2019, 90000, manufacturer={"text": "קיה"}, model={"text": "ספורטז'"}),
             item("old", 12000, 2005, 150000),
-            item("lease", 15000, 2014, 110000, description="רכב ליסינג לשעבר"),
+            item("lease", 15000, 2018, 110000, description="רכב ליסינג לשעבר"),
         ],
-        "commercial": [item("dealer", 15000, 2015, 90000, adType="commercial")],
-        "platinum": [item("promo", 15000, 2015, 90000)],
+        "commercial": [item("dealer", 15000, 2019, 90000, adType="commercial")],
+        "platinum": [item("promo", 15000, 2019, 90000)],
     }}}]}}}
 }
 HTML = f'<html><script id="__NEXT_DATA__" type="application/json">{json.dumps(PAGE)}</script></html>'
@@ -60,6 +60,11 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(reasons["dealer"], "dealer")
         self.assertEqual(reasons["promo"], "promoted")
 
+    def test_year_2016_minimum(self):
+        base = dict(self.cars[0])
+        self.assertEqual(agent.reject_reason(dict(base, year=2015), CFG), "year")
+        self.assertIsNone(agent.reject_reason(dict(base, year=2016), CFG))
+
     def test_ranking_prefers_cheaper_newer_with_history(self):
         by = {c["token"]: c for c in self.cars}
         for c in (by["good1"], by["good2"]):
@@ -83,9 +88,9 @@ import sources  # noqa: E402
 
 GENERIC_HTML = """<html><body>
 <a href="/nav/cars">רכב יד 2</a>
-<a href="/ad/111"><div>טויוטה קורולה 2013</div><span>אוטומט</span> <span>140,000 ק"מ</span> יד 2 <b>₪ 16,500</b></a>
-<a href="/ad/222">מאזדה 3 2013 ידני 120,000 ק"מ 13,000 ₪</a>
-<a href="/ad/333">הונדה סיוויק 2014 אוטומטי 150,000 ק"מ 17,000 ₪ מודעה ממומנת</a>
+<a href="/ad/111"><div>טויוטה קורולה 2017</div><span>אוטומט</span> <span>140,000 ק"מ</span> יד 2 <b>₪ 16,500</b></a>
+<a href="/ad/222">מאזדה 3 2017 ידני 120,000 ק"מ 13,000 ₪</a>
+<a href="/ad/333">הונדה סיוויק 2018 אוטומטי 150,000 ק"מ 17,000 ₪ מודעה ממומנת</a>
 <a href="https://other.site/ad/9">קיה 2014 14,000 ₪</a>
 <a href="/about">אודות</a>
 </body></html>"""
@@ -127,7 +132,7 @@ DDG_HTML = """
 <a rel="nofollow" class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fsmall-site.co.il%2Fad%2F55&amp;rut=y">מודעה</a>
 <a rel="nofollow" class="result__a" href="https://www.facebook.com/marketplace">fb</a>
 """
-SINGLE_AD = """<html><head><title>למכירה מאזדה 3 2012 אוטומטית 150,000 ק"מ 15,500 ₪</title>
+SINGLE_AD = """<html><head><title>למכירה מאזדה 3 2016 אוטומטית 150,000 ק"מ 15,500 ₪</title>
 <meta name="description" content="יד 2, כל הטיפולים במוסך"></head><body>...</body></html>"""
 
 
@@ -138,7 +143,7 @@ class DiscoveryTests(unittest.TestCase):
 
     def test_single_ad(self):
         ad = discovery.single_ad(SINGLE_AD, "https://small-site.co.il/ad/55")
-        self.assertEqual((ad["price"], ad["year"], ad["gear"]), (15500, 2012, "אוטומטי"))
+        self.assertEqual((ad["price"], ad["year"], ad["gear"]), (15500, 2016, "אוטומטי"))
         self.assertIsNone(agent.reject_reason(ad, CFG))
 
     def test_discover_remembers_sites_and_drops_dead_ones(self):
